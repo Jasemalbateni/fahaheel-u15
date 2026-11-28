@@ -361,7 +361,7 @@ window.SheetCore = function (root, S, hooks) {
   }
   function coverPage() {
     const ds = S.drills, t = total(ds), nM = ds.filter(isMatch).length, nD = ds.length - nM;
-    const imgs = ds.filter((d) => d.img).slice(0, 6);
+    const imgs = ds.filter((d) => d.img).slice(0, 10);
     const rows = ds.map((d, i) => `<tr><td class="n">${i + 1}</td><td><strong>${esc(isMatch(d) ? (d.title || "مباراة") + (d.format ? " " + d.format : "") : d.title || "تمرين بدون اسم")}</strong>${d.code && !isMatch(d) ? `<span class="num code">${esc(d.code)}</span>` : ""}</td><td>${esc(isMatch(d) ? "مباراة" : d.cat)}</td><td>${esc(d.intensity)}</td><td class="num">${d.dur ? esc(d.dur) + " د" : "—"}</td></tr>`).join("");
     return `<article class="sheet">${head("حصة تدريبية · فئة " + S.age, S.title || "اسم الحصة", nD + " DRILLS" + (nM ? " + " + nM + " MATCH" : ""))}
       <div class="sheet-body">
@@ -371,7 +371,7 @@ window.SheetCore = function (root, S, hooks) {
           <table class="plan"><thead><tr><th>#</th><th>التمرين</th><th>المحور</th><th>الشدة</th><th>المدة</th></tr></thead>
           <tbody>${rows}</tbody><tfoot><tr><td colspan="4">الإجمالي</td><td class="num">${t ? t + " د" : "—"}</td></tr></tfoot></table>
         </section>
-        ${imgs.length ? `<section class="sec"><h3>نظرة سريعة</h3><div class="thumbs">${imgs.map((d) => `<div><img src="${d.img}" alt=""><span class="lbl"><span class="num">${ds.indexOf(d) + 1}</span> · ${esc(d.title || "تمرين")}</span></div>`).join("")}</div></section>` : ""}
+        ${imgs.length ? `<section class="sec"><h3>نظرة سريعة</h3><div class="thumbs${imgs.length > 8 ? " c5" : imgs.length > 3 ? " c4" : ""}">${imgs.map((d) => `<div><img src="${d.img}" alt=""><span class="lbl"><span class="num">${ds.indexOf(d) + 1}</span> · ${esc(((t) => (t.length > (imgs.length > 3 ? 20 : 30) ? t.slice(0, imgs.length > 3 ? 19 : 29).trim() + "…" : t))(d.title || "تمرين"))}</span></div>`).join("")}</div></section>` : ""}
       </div>${foot()}</article>`;
   }
   function pagesHTML() {
